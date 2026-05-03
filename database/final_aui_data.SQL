@@ -81,14 +81,14 @@ ON CONFLICT DO NOTHING;
 -- ROOMS  (8 rows — AUI building conventions)
 -- =============================================================================
 INSERT INTO rooms (room_id, building, room_number, capacity) VALUES
-  (501, 'Moulay El Hassan', 'MEH-1',   35),
-  (502, 'Moulay El Hassan', 'MEH-2',   35),
-  (503, 'Moulay El Hassan', 'MEH-14',  40),
-  (504, 'Moulay El Hassan', 'MEH-17',  30),
-  (505, 'Academic Building','AB-1',    50),
-  (506, 'Academic Building','AB-4',    45),
-  (507, 'Science Building', 'SB-101',  30),
-  (508, 'Science Building', 'SB-205',  25)
+  (501, 'Building 5', '005', 35),
+  (502, 'Building 5', '006', 35),
+  (503, 'Building 5', '014', 40),
+  (504, 'Building 5', '017', 30),
+  (505, 'Building 2', '001', 50),
+  (506, 'Building 2', '004', 45),
+  (507, 'Building 3', '101', 30),
+  (508, 'Building 3', '205', 25)
 ON CONFLICT DO NOTHING;
 
 -- =============================================================================
@@ -238,7 +238,7 @@ INSERT INTO makeup_sessions (
   delivery_mode_id, room_id, meeting_link,
   start_datetime, end_datetime, status, created_at, updated_at
 ) VALUES
-  -- 9001: REJECTED — room conflict with 9002 (MEH-1 already taken)
+  -- 9001: REJECTED — room conflict with 9002 (Building 5 - Room 005 already taken)
   (9001, 1002, 2002, 1, 501, NULL,
    '2026-04-05 08:00:00', '2026-04-05 09:15:00',
    'REJECTED',
@@ -307,7 +307,7 @@ INSERT INTO makeup_session_approvals (
   decision, decision_comment, decided_at
 ) VALUES
   (7001, 9001, 1001, 'REJECTED',
-   'MEH-1 is already reserved for session 9002 at this time. Please select a different room or time slot.',
+   'Building 5 - Room 005 is already reserved for session 9002 at this time. Please select a different room or time slot.',
    '2026-03-21 10:00:00'),
 
   (7002, 9002, 1001, 'APPROVED', NULL,
@@ -327,7 +327,7 @@ INSERT INTO makeup_session_approvals (
    '2026-03-28 10:00:00'),
 
   (7007, 9009, 1001, 'REJECTED',
-   'Dr. Maghraoui has SOC 1301-01 in AB-4 at this exact time. Please propose a different slot.',
+   'Dr. Maghraoui has SOC 1301-01 in Building 2 - Room 004 at this exact time. Please propose a different slot.',
    '2026-03-31 11:00:00'),
 
   (7008, 9010, 1002, 'APPROVED', NULL,
@@ -340,7 +340,7 @@ ON CONFLICT DO NOTHING;
 INSERT INTO makeup_session_confirmations (
   makeup_session_id, student_id, response, responded_at
 ) VALUES
-  -- 9002 (CSC 3326-01, in-person, MEH-1)
+  -- 9002 (CSC 3326-01, in-person, Building 5 - Room 005)
   (9002, 3001, 'CONFIRMED', '2026-03-22 10:00:00'),
   (9002, 3002, 'CONFIRMED', '2026-03-22 11:30:00'),
   (9002, 3006, 'CONFIRMED', '2026-03-22 13:00:00'),
@@ -376,24 +376,24 @@ INSERT INTO notifications (
 ) VALUES
   -- 9001 rejected → Dr. Assem
   (8001, 2002, 9001, 'MAKEUP_SESSION_REJECTED',
-   'Your makeup session proposal for CSC 3326-01 (ID 9001) was rejected: MEH-1 is already reserved at that time. Please submit a revised proposal.',
+   'Your makeup session proposal for CSC 3326-01 (ID 9001) was rejected: Building 5 - Room 005 is already reserved at that time. Please submit a revised proposal.',
    '2026-03-21 10:00:00', '2026-03-21 10:30:00'),
 
   -- 9002 approved → Dr. Assem + enrolled students
   (8002, 2002, 9002, 'MAKEUP_SESSION_APPROVED',
-   'Your makeup session for CSC 3326-01 (ID 9002) has been approved. In-person in MEH-1, Apr 5 at 09:30.',
+   'Your makeup session for CSC 3326-01 (ID 9002) has been approved. In-person in Building 5 - Room 005, Apr 5 at 09:30.',
    '2026-03-21 10:10:00', '2026-03-21 10:45:00'),
   (8003, 3001, 9002, 'MAKEUP_SESSION_APPROVED',
-   'A makeup class for CSC 3326-01 has been approved: Apr 5 at 09:30 in MEH-1. Please confirm your attendance.',
+   'A makeup class for CSC 3326-01 has been approved: Apr 5 at 09:30 in Building 5 - Room 005. Please confirm your attendance.',
    '2026-03-21 10:10:00', '2026-03-22 09:00:00'),
   (8004, 3002, 9002, 'MAKEUP_SESSION_APPROVED',
-   'A makeup class for CSC 3326-01 has been approved: Apr 5 at 09:30 in MEH-1. Please confirm your attendance.',
+   'A makeup class for CSC 3326-01 has been approved: Apr 5 at 09:30 in Building 5 - Room 005. Please confirm your attendance.',
    '2026-03-21 10:10:00', NULL),
   (8005, 3006, 9002, 'MAKEUP_SESSION_APPROVED',
-   'A makeup class for CSC 3326-01 has been approved: Apr 5 at 09:30 in MEH-1. Please confirm your attendance.',
+   'A makeup class for CSC 3326-01 has been approved: Apr 5 at 09:30 in Building 5 - Room 005. Please confirm your attendance.',
    '2026-03-21 10:10:00', NULL),
   (8006, 3007, 9002, 'MAKEUP_SESSION_APPROVED',
-   'A makeup class for CSC 3326-01 has been approved: Apr 5 at 09:30 in MEH-1. Please confirm your attendance.',
+   'A makeup class for CSC 3326-01 has been approved: Apr 5 at 09:30 in Building 5 - Room 005. Please confirm your attendance.',
    '2026-03-21 10:10:00', NULL),
 
   -- 9003 approved → Dr. Hourrane + enrolled students
@@ -432,38 +432,38 @@ INSERT INTO notifications (
 
   -- 9006 approved → Dr. Kettani + CSC 3324 students
   (8017, 2004, 9006, 'MAKEUP_SESSION_APPROVED',
-   'Your makeup session for CSC 3324-01 (ID 9006) has been approved. Hybrid in MEH-17 + Zoom, Apr 13 at 15:30.',
+   'Your makeup session for CSC 3324-01 (ID 9006) has been approved. Hybrid in Building 5 - Room 017 + Zoom, Apr 13 at 15:30.',
    '2026-03-26 09:00:00', '2026-03-26 10:00:00'),
   (8018, 3002, 9006, 'MAKEUP_SESSION_APPROVED',
-   'A makeup class for CSC 3324-01 is approved: Apr 13 at 15:30, hybrid (MEH-17 + Zoom). Please confirm attendance.',
+   'A makeup class for CSC 3324-01 is approved: Apr 13 at 15:30, hybrid (Building 5 - Room 017 + Zoom). Please confirm attendance.',
    '2026-03-26 09:00:00', NULL),
   (8019, 3008, 9006, 'MAKEUP_SESSION_APPROVED',
-   'A makeup class for CSC 3324-01 is approved: Apr 13 at 15:30, hybrid (MEH-17 + Zoom). Please confirm attendance.',
+   'A makeup class for CSC 3324-01 is approved: Apr 13 at 15:30, hybrid (Building 5 - Room 017 + Zoom). Please confirm attendance.',
    '2026-03-26 09:00:00', NULL),
   (8020, 3012, 9006, 'MAKEUP_SESSION_APPROVED',
-   'A makeup class for CSC 3324-01 is approved: Apr 13 at 15:30, hybrid (MEH-17 + Zoom). Please confirm attendance.',
+   'A makeup class for CSC 3324-01 is approved: Apr 13 at 15:30, hybrid (Building 5 - Room 017 + Zoom). Please confirm attendance.',
    '2026-03-26 09:00:00', NULL),
 
   -- 9008 approved → Dr. Chetioui + ECO 2301 students
   (8021, 2008, 9008, 'MAKEUP_SESSION_APPROVED',
-   'Your makeup session for ECO 2301-01 (ID 9008) has been approved. In-person in AB-1, Apr 16 at 08:00.',
+   'Your makeup session for ECO 2301-01 (ID 9008) has been approved. In-person in Building 2 - Room 001, Apr 16 at 08:00.',
    '2026-03-28 10:00:00', '2026-03-28 11:00:00'),
   (8022, 3001, 9008, 'MAKEUP_SESSION_APPROVED',
-   'A makeup class for ECO 2301-01 is approved: Apr 16 at 08:00 in AB-1. Please confirm your attendance.',
+   'A makeup class for ECO 2301-01 is approved: Apr 16 at 08:00 in Building 2 - Room 001. Please confirm your attendance.',
    '2026-03-28 10:00:00', '2026-03-29 07:30:00'),
   (8023, 3006, 9008, 'MAKEUP_SESSION_APPROVED',
-   'A makeup class for ECO 2301-01 is approved: Apr 16 at 08:00 in AB-1. Please confirm your attendance.',
+   'A makeup class for ECO 2301-01 is approved: Apr 16 at 08:00 in Building 2 - Room 001. Please confirm your attendance.',
    '2026-03-28 10:00:00', NULL),
   (8024, 3010, 9008, 'MAKEUP_SESSION_APPROVED',
-   'A makeup class for ECO 2301-01 is approved: Apr 16 at 08:00 in AB-1. Please confirm your attendance.',
+   'A makeup class for ECO 2301-01 is approved: Apr 16 at 08:00 in Building 2 - Room 001. Please confirm your attendance.',
    '2026-03-28 10:00:00', NULL),
   (8025, 3011, 9008, 'MAKEUP_SESSION_APPROVED',
-   'A makeup class for ECO 2301-01 is approved: Apr 16 at 08:00 in AB-1. Please confirm your attendance.',
+   'A makeup class for ECO 2301-01 is approved: Apr 16 at 08:00 in Building 2 - Room 001. Please confirm your attendance.',
    '2026-03-28 10:00:00', NULL),
 
   -- 9009 rejected → Dr. Maghraoui
   (8026, 2005, 9009, 'MAKEUP_SESSION_REJECTED',
-   'Your makeup session proposal for SOC 1301-01 (ID 9009) was rejected: you have an existing class in AB-4 at that time. Please choose a different slot.',
+   'Your makeup session proposal for SOC 1301-01 (ID 9009) was rejected: you have an existing class in Building 2 - Room 004 at that time. Please choose a different slot.',
    '2026-03-31 11:00:00', '2026-03-31 12:30:00'),
 
   -- 9010 approved → Dr. Messari + FRN 1208 students

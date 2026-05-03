@@ -189,10 +189,10 @@ function Landing({ fade, onSignIn }) {
         <div style={{ ...fade(0.15), background: "#fff", borderRadius: 18, border: "1px solid #e2e8f0", padding: "24px", boxShadow: "0 4px 40px rgba(15,23,42,0.06)" }}>
           <div style={{ fontSize: 11, color: "#94a3b8", fontWeight: 600, letterSpacing: "0.5px", marginBottom: 14, textTransform: "uppercase" }}>Session preview</div>
           {[
-            { id: "9002", course: "CSC 3326-01", prof: "Dr. Assem", loc: "MEH-1", status: "APPROVED" },
+            { id: "9002", course: "CSC 3326-01", prof: "Dr. Assem", loc: "Building 5 - Room 005", status: "APPROVED" },
             { id: "9003", course: "CSC 3309-01", prof: "Dr. Hourrane", loc: "Online", status: "APPROVED" },
-            { id: "9005", course: "CSC 3371-01", prof: "Dr. Abouaomar", loc: "MEH-14", status: "PENDING" },
-            { id: "9009", course: "SOC 1301-01", prof: "Dr. Maghraoui", loc: "AB-4", status: "REJECTED" },
+            { id: "9005", course: "CSC 3371-01", prof: "Dr. Abouaomar", loc: "Building 5 - Room 014", status: "PENDING" },
+            { id: "9009", course: "SOC 1301-01", prof: "Dr. Maghraoui", loc: "Building 2 - Room 004", status: "REJECTED" },
           ].map((s, i) => (
             <div key={s.id} style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 0", borderBottom: i < 3 ? "1px solid #f1f5f9" : "none" }}>
               <div style={{ width: 34, height: 34, borderRadius: 8, background: "#eff6ff", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
